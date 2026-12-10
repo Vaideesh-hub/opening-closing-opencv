@@ -57,60 +57,123 @@ Compare the original, opened, and closed images.
 
 ## Developed By
 
-**Name:** ____________________________
+**Name:**  VAIDEESHWARAN G
 
-**Register No:** ______________________
+**Register No:**  212225240178
+
+## Program
+```
+# Step 1: Import required libraries
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+```
+```
+# Step 2: Create an input image containing foreground objects
+image = np.zeros((300, 600), dtype=np.uint8)
+
+# Add foreground text
+cv2.putText(image, 'OPEN CV', (80, 170),
+            cv2.FONT_HERSHEY_SIMPLEX, 2.5, 255, 7, cv2.LINE_AA)
+
+# Add small foreground noise
+np.random.seed(10)
+for i in range(100):
+    x = np.random.randint(0, image.shape[1])
+    y = np.random.randint(0, image.shape[0])
+    image[y, x] = 255
+
+# Add small black holes inside/around foreground region
+for i in range(25):
+    x = np.random.randint(100, 500)
+    y = np.random.randint(100, 190)
+    cv2.circle(image, (x, y), 2, 0, -1)
+```
+```
+# Step 3: Display the original image
+plt.figure(figsize=(10, 4))
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
+plt.show()
+```
 
 ## Output
 
-### Original Image
+<img width="611" height="302" alt="image" src="https://github.com/user-attachments/assets/6d4fa42e-6ce8-482c-9b30-acee78dd8c28" />
 
-- The input image is displayed.
-- The image serves as the source for morphological processing.
+## Program
+```
+# Step 4: Create a structuring element
+kernel = np.ones((5, 5), np.uint8)
 
-### Opening Operation
+print("Structuring Element:")
+print(kernel)
+```
+## Output
 
-- Original image is displayed.
-- Opened image is displayed.
-- Small foreground noise is removed.
-- Thin protrusions and isolated pixels are eliminated.
-- Object boundaries become smoother.
+<img width="312" height="141" alt="image" src="https://github.com/user-attachments/assets/81954a69-7102-48bc-884d-9131ca681569" />
 
-### Closing Operation
+## Program
+```
+# Step 5: Morphological Opening
+opened_image = cv2.morphologyEx(image, cv2.MORPH_OPEN, kernel)
 
-- Original image is displayed.
-- Closed image is displayed.
-- Small holes and gaps inside objects are filled.
-- Broken regions are connected.
-- Object boundaries become more continuous.
+plt.figure(figsize=(10, 4))
+plt.imshow(opened_image, cmap='gray')
+plt.title('Morphological Opening')
+plt.axis('off')
+plt.show()
+```
 
-## Applications
+## Output
 
-### Opening
+<img width="536" height="290" alt="image" src="https://github.com/user-attachments/assets/0e267958-6e3e-4173-8f8a-12cf6a6c116b" />
 
-- Noise removal in binary images.
-- Separation of connected objects.
-- Preprocessing for object detection.
+## Program
+```
+# Step 6: Morphological Closing
+closed_image = cv2.morphologyEx(image, cv2.MORPH_CLOSE, kernel)
 
-### Closing
+plt.figure(figsize=(10, 4))
+plt.imshow(closed_image, cmap='gray')
+plt.title('Morphological Closing')
+plt.axis('off')
+plt.show()
+```
 
-- Filling small holes in objects.
-- Connecting nearby components.
-- Enhancing segmented regions.
+## Output
 
-## Advantages
+<img width="532" height="288" alt="image" src="https://github.com/user-attachments/assets/7827b1fd-6b47-4b1f-9c34-69b022eed3b3" />
 
-### Opening
+## Program
+```
+# Step 7: Compare Original, Opened and Closed images
+plt.figure(figsize=(15, 5))
 
-- Removes unwanted foreground noise.
-- Preserves major object structures.
-- Improves segmentation quality.
+plt.subplot(1, 3, 1)
+plt.imshow(image, cmap='gray')
+plt.title('Original Image')
+plt.axis('off')
 
-### Closing
+plt.subplot(1, 3, 2)
+plt.imshow(opened_image, cmap='gray')
+plt.title('Opened Image')
+plt.axis('off')
 
-- Restores object continuity.
-- Eliminates small background gaps.
-- Improves object representation.
+plt.subplot(1, 3, 3)
+plt.imshow(closed_image, cmap='gray')
+plt.title('Closed Image')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()
+```
+
+## Output
+
+<img width="1231" height="230" alt="image" src="https://github.com/user-attachments/assets/548c3c62-9ed7-450e-8375-cb8343ed0c89" />
+
 
 ## Result
 
